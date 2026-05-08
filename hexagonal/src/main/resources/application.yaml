@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: hexagonal
+
+  webflux:
+    base-path: /hexagonal
+
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/postgres
+    username: admin
+    password: admin123
+
+    properties:
+      schema: inventario
+      sslMode: disable
+      ssl: false
+
+    pool:
+      enabled: true
+      initial-size: 5
+      max-size: 20
+      max-idle-time: 30m
+      max-acquire-time: 5s
+      max-life-time: 30m
+      validation-query: SELECT 1
+      acquire-retry: 3
+      connect-timeout: 10s
+
+server:
+  port: 8090
+
+cors:
+  allowedOrigins: http://localhost:4200
+
+db:
+  default-schema: inventario
+
+logging:
+  level:
+    org.springframework.r2dbc: DEBUG
+    io.r2dbc.postgresql: DEBUG
