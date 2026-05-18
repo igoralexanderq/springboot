@@ -1,5 +1,6 @@
 package com.demo.hexagonal.domain.model.entity;
 
+import com.demo.hexagonal.domain.exception.StockInsuficienteException;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
@@ -42,4 +43,24 @@ public class ProductoEntity {
 
     @Column("fecha_actualizacion")
     private LocalDateTime fechaActualizacion;
+
+    // ── Reglas de negocio ──────────────────────────────────────────────────
+
+    public void reducirStock(int cantidad) {
+        if (this.stock < cantidad) {
+            throw new StockInsuficienteException(this.nombre, this.stock, cantidad);
+        }
+        this.stock -= cantidad;
+    }
+
+    public boolean puedeVenderse() {
+        return Boolean.TRUE.equals(this.activo) && this.stock > 0;
+    }
+
+    public void actualizarPrecio(BigDecimal nuevoPrecio) {
+        if (nuevoPrecio == null || nuevoPrecio.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("El precio debe ser mayor a cero");
+        }
+        this.precio = nuevoPrecio;
+    }
 }
